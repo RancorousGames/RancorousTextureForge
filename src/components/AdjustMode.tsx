@@ -125,7 +125,7 @@ export function AdjustMode({ selectedAsset, updateAsset, onExport, adjustSetting
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       
-      ctx.filter = `hue-rotate(${selectedAsset.hue}deg) brightness(${selectedAsset.brightness}%)`;
+      ctx.filter = `hue-rotate(${selectedAsset.hue}deg) brightness(${selectedAsset.brightness}%) contrast(${selectedAsset.contrast || 100}%)`;
       ctx.drawImage(img, 0, 0);
       const url = await canvasToBlobURL(canvas);
       onExport(url, `adjusted_${selectedAsset.name}`);
@@ -232,6 +232,22 @@ export function AdjustMode({ selectedAsset, updateAsset, onExport, adjustSetting
             />
           </div>
 
+          <div className="space-y-2 pt-2 border-t border-zinc-800">
+            <label className="text-xs font-medium text-zinc-400 flex justify-between" title="Adjust the overall contrast of the texture">
+              <span>Contrast</span>
+              <span className="font-mono">{selectedAsset.contrast || 100}%</span>
+            </label>
+            <input
+              type="range"
+              min="0"
+              max="300"
+              value={selectedAsset.contrast || 100}
+              onChange={(e) => updateAsset(selectedAsset.id, { contrast: Number(e.target.value) })}
+              className="w-full accent-blue-500"
+              title="Drag to adjust contrast (0-300%)"
+            />
+          </div>
+
           <button
             onClick={handleExport}
             className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-md text-sm font-medium transition-colors mt-6"
@@ -248,7 +264,7 @@ export function AdjustMode({ selectedAsset, updateAsset, onExport, adjustSetting
           className="shadow-2xl ring-1 ring-white/10 transition-all duration-200 origin-center"
           style={{
             transform: `scale(${selectedAsset.scale * zoom})`,
-            filter: `hue-rotate(${selectedAsset.hue}deg) brightness(${selectedAsset.brightness}%)`,
+            filter: `hue-rotate(${selectedAsset.hue}deg) brightness(${selectedAsset.brightness}%) contrast(${selectedAsset.contrast || 100}%)`,
           }}
         >
           <img 

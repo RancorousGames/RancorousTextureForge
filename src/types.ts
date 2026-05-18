@@ -25,6 +25,7 @@ export interface TextureAsset {
   y: number;
   hue: number;
   brightness: number;
+  contrast: number;
   scale: number;
   scaleX?: number;
   scaleY?: number;

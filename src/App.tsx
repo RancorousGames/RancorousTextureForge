@@ -209,6 +209,35 @@ function ContextMenu({ x, y, selectedEntries, rightClickedEntry, hasSelection, o
               </label>
             </div>
 
+            <div className="space-y-3 mb-4 mt-2">
+              <div className="space-y-1">
+                <div className="flex justify-between text-[10px] text-zinc-500 font-bold uppercase tracking-wider">
+                  <span>Brightness</span>
+                  <span className="font-mono text-zinc-400">{Math.round(selectedEntries[0]?.brightness ?? 100)}%</span>
+                </div>
+                <input 
+                  type="range" min="0" max="300" 
+                  value={selectedEntries[0]?.brightness ?? 100}
+                  onChange={(e) => onAction('brightness', Number(e.target.value))}
+                  className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                  title="Adjust brightness (0-300%)"
+                />
+              </div>
+              <div className="space-y-1">
+                <div className="flex justify-between text-[10px] text-zinc-500 font-bold uppercase tracking-wider">
+                  <span>Contrast</span>
+                  <span className="font-mono text-zinc-400">{Math.round(selectedEntries[0]?.contrast ?? 100)}%</span>
+                </div>
+                <input 
+                  type="range" min="0" max="300" 
+                  value={selectedEntries[0]?.contrast ?? 100}
+                  onChange={(e) => onAction('contrast', Number(e.target.value))}
+                  className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                  title="Adjust contrast (0-300%)"
+                />
+              </div>
+            </div>
+
             <div className="flex items-center justify-between text-sm text-zinc-300 mb-2">
               <div className="flex items-center gap-2">
                 <Palette className="w-4 h-4 text-zinc-500" />
@@ -470,7 +499,7 @@ export default function App() {
     let updatedEntries = [...state.atlasEntries];
     let changed = false;
 
-    if (action === 'rotate' || action === 'padding' || action === 'paddingX' || action === 'paddingY' || action === 'grayscale' || action === 'inverted' || action === 'recenter' || action === 'offset-x' || action === 'offset-y') {
+    if (action === 'rotate' || action === 'padding' || action === 'paddingX' || action === 'paddingY' || action === 'grayscale' || action === 'inverted' || action === 'recenter' || action === 'offset-x' || action === 'offset-y' || action === 'brightness' || action === 'contrast') {
       const geo = new GridGeometry(state.gridSettings, state.canvasWidth, state.canvasHeight);
       
       const updatedPromises = state.atlasEntries.map(async (e): Promise<TextureAsset> => {
@@ -484,6 +513,8 @@ export default function App() {
           if (action === 'offset-y') return { ...e, offsetY: (e.offsetY || 0) + value };
           if (action === 'grayscale') return { ...e, grayscale: !e.grayscale };
           if (action === 'inverted') return { ...e, inverted: !e.inverted };
+          if (action === 'brightness') return { ...e, brightness: value };
+          if (action === 'contrast') return { ...e, contrast: value };
           if (action === 'recenter') {
              const img = await loadImage(e.url);
              const canvas = document.createElement('canvas');
@@ -675,6 +706,7 @@ export default function App() {
         y: 0,
         hue: 0,
         brightness: 100,
+        contrast: 100,
         scale: 1,
       };
       set(prev => {
@@ -772,7 +804,7 @@ export default function App() {
           const sX = t.scaleX ?? t.scale;
           const sY = t.scaleY ?? t.scale;
           return `
-            <g filter="hue-rotate(${t.hue}deg) brightness(${t.brightness}%)">
+            <g filter="hue-rotate(${t.hue}deg) brightness(${t.brightness}%) contrast(${t.contrast || 100}%)">
               <image href="${t.url}" x="${t.x}" y="${t.y}" width="${t.width * sX}" height="${t.height * sY}" preserveAspectRatio="none" />
             </g>
           `;
@@ -818,7 +850,7 @@ export default function App() {
         url: '', // Will be handled specifically
         width: state.canvasWidth,
         height: state.canvasHeight,
-        x: 0, y: 0, hue: 0, brightness: 100, scale: 1
+        x: 0, y: 0, hue: 0, brightness: 100, contrast: 100, scale: 1
       },
       ...(sourceAsset ? [sourceAsset] : []),
       ...state.modifiedAssets,
@@ -1091,6 +1123,8 @@ export default function App() {
       width: entryW,
       height: entryH,
       scale: entryScale,
+      brightness: (asset as any).brightness ?? 100,
+      contrast: (asset as any).contrast ?? 100,
       sourceX,
       sourceY,
       sourceW,

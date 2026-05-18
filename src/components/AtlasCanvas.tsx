@@ -122,6 +122,7 @@ export function AtlasCanvas({
       y: y,
       hue: 0,
       brightness: 100,
+      contrast: 100,
       scale: 1,
     };
 
@@ -438,7 +439,7 @@ export function AtlasCanvas({
           const oy = entry.offsetY ?? 0;
           const bg = (entry.backgroundColor && entry.backgroundColor !== 'transparent') ? entry.backgroundColor : undefined;
           
-          let filter = `hue-rotate(${entry.hue}deg) brightness(${entry.brightness}%)`;
+          let filter = `hue-rotate(${entry.hue}deg) brightness(${entry.brightness}%) contrast(${entry.contrast || 100}%)`;
           if (entry.grayscale) filter += ' grayscale(100%)';
           if (entry.inverted) filter += ' invert(100%)';
 

@@ -121,7 +121,7 @@ export function useGridSlice(
             name: `Slice_${col}_${row}`,
             width: cellW, height: cellH,
             x: col * stepX + padding, y: row * stepY + padding,
-            hue: sourceAsset.hue, brightness: sourceAsset.brightness, scale: 1, isCrop: true,
+            hue: sourceAsset.hue, brightness: sourceAsset.brightness, contrast: sourceAsset.contrast || 100, scale: 1, isCrop: true,
             isKeyed
           });
         }
@@ -205,7 +205,7 @@ export function useGridSlice(
       width: geo.cellW, height: geo.cellH,
       x: draggingPos ? draggingPos.x : cellPos.x,
       y: draggingPos ? draggingPos.y : cellPos.y,
-      hue: sourceAsset.hue, brightness: sourceAsset.brightness, scale: 1, isCrop: true,
+      hue: sourceAsset.hue, brightness: sourceAsset.brightness, contrast: sourceAsset.contrast || 100, scale: 1, isCrop: true,
       isKeyed
     };
     tileRegistry.register(newEntry);
@@ -401,7 +401,7 @@ export function useGridSlice(
           id: generateId(), url: crop.url,
           name: `${sourceAsset.name}_crop_${sourceCX}_${sourceCY}`,
           width: finalW, height: finalH,
-          x: finalX, y: finalY, hue: sourceAsset.hue, brightness: sourceAsset.brightness, scale: finalScale,
+          x: finalX, y: finalY, hue: sourceAsset.hue, brightness: sourceAsset.brightness, contrast: sourceAsset.contrast || 100, scale: finalScale,
           sourceX, sourceY, sourceW, sourceH,
           isKeyed: crop.isKeyed
         };
@@ -439,7 +439,7 @@ export function useGridSlice(
         name: `${sourceAsset.name}_fill_${scx}_${scy}`,
         width: finalW, height: finalH,
 
-        x: finalX, y: finalY, hue: sourceAsset.hue, brightness: sourceAsset.brightness, scale: finalScale, isCrop: true,
+        x: finalX, y: finalY, hue: sourceAsset.hue, brightness: sourceAsset.brightness, contrast: sourceAsset.contrast || 100, scale: finalScale, isCrop: true,
         sourceX, sourceY, sourceW, sourceH,
         isKeyed: crop.isKeyed
       };
@@ -561,7 +561,7 @@ export function useGridSlice(
         id: generateId(), url: crop.url,
         name: `${sourceAsset.name}_fill_${scx}_${scy}`,
         width: finalW, height: finalH,
-        x: finalX, y: finalY, hue: sourceAsset.hue, brightness: sourceAsset.brightness, scale: finalScale, isCrop: true,
+        x: finalX, y: finalY, hue: sourceAsset.hue, brightness: sourceAsset.brightness, contrast: sourceAsset.contrast || 100, scale: finalScale, isCrop: true,
         sourceX, sourceY, sourceW, sourceH,
         isKeyed: crop.isKeyed
       };

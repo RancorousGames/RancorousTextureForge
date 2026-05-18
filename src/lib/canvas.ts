@@ -217,8 +217,8 @@ export async function renderEntriesToCanvas(
       ctx.fillRect(0, 0, dw, dh);
     }
 
-    if (entry.hue !== 0 || entry.brightness !== 100 || entry.grayscale || entry.inverted) {
-      let filter = `hue-rotate(${entry.hue}deg) brightness(${entry.brightness}%)`;
+    if (entry.hue !== 0 || entry.brightness !== 100 || entry.contrast !== 100 || entry.grayscale || entry.inverted) {
+      let filter = `hue-rotate(${entry.hue}deg) brightness(${entry.brightness}%) contrast(${entry.contrast || 100}%)`;
       if (entry.grayscale) filter += ' grayscale(100%)';
       if (entry.inverted) filter += ' invert(100%)';
       ctx.filter = filter;

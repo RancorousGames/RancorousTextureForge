@@ -185,7 +185,7 @@ export function Toolbox({
             </div>
             <button
               onClick={onPackElements}
-              className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-1 px-4 rounded text-xs font-medium transition-colors"
+              className="o-btn w-full flex items-center justify-center gap-2 text-xs"
             >
               <Box className="w-3.5 h-3.5" />
               Pack Elements
@@ -201,7 +201,7 @@ export function Toolbox({
               className={cn(
                 "flex items-center gap-1.5 px-2 py-1 rounded text-[10px] font-bold transition-all border",
                 addTextEnabled 
-                  ? "bg-blue-600 border-blue-500 text-white shadow-[0_0_10px_rgba(37,99,235,0.3)]" 
+                  ? "bg-blue-600 border-blue-500 text-white shadow-[0_0_10px_color-mix(in_srgb,var(--o-accent)_30%,transparent)]" 
                   : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700"
               )}
             >
@@ -281,7 +281,7 @@ export function Toolbox({
                     cellY: keep ? gridSettings.cellSize : (gridSettings.cellY || gridSettings.cellSize)
                   });
                 }}
-                className="rounded border-zinc-700 bg-zinc-950 text-blue-500 focus:ring-0"
+                className="o-check"
               />
               <label htmlFor="keepSquareFixed" className="text-xs text-zinc-400 uppercase font-semibold">Keep Square</label>
             </div>
@@ -359,7 +359,7 @@ export function Toolbox({
         <div className="relative">
           <button
             onClick={() => setShowNewAtlas(!showNewAtlas)}
-            className="w-full flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-1.5 px-4 rounded text-xs font-medium transition-colors border border-zinc-700"
+            className="o-btn o-btn-sm w-full flex items-center justify-center gap-2 text-xs"
           >
             <Plus className="w-3.5 h-3.5" />
             New Atlas
@@ -373,7 +373,7 @@ export function Toolbox({
                     onNewAtlas(size);
                     setShowNewAtlas(false);
                   }}
-                  className="bg-zinc-800 hover:bg-zinc-700 text-[10px] font-mono py-1 rounded border border-zinc-700 text-zinc-300"
+                  className="o-btn o-btn-sm text-[10px] font-mono"
                 >
                   {size === 0 ? 'Custom...' : `${size}x${size}`}
                 </button>
@@ -385,7 +385,7 @@ export function Toolbox({
           {gridSettings.mode === 'fixed' && (
             <button
               onClick={onFixGrid}
-              className="w-full flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-1.5 px-2 rounded text-[10px] font-medium transition-colors border border-zinc-700 uppercase tracking-wider"
+              className="o-btn o-btn-sm w-full flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-wider"
             >
               <Grid3X3 className="w-3 h-3" />
               Fix Grid
@@ -394,14 +394,14 @@ export function Toolbox({
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={onAddToLibrary}
-              className="flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-1.5 px-2 rounded text-[10px] font-medium transition-colors border border-zinc-700 uppercase tracking-tight"
+              className="o-btn o-btn-sm flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-tight"
             >
               <Library className="w-3 h-3 shrink-0" />
               Add to Lib
             </button>
             <button
               onClick={onExport}
-              className="flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white py-1.5 px-2 rounded text-[10px] font-medium transition-colors uppercase tracking-tight"
+              className="o-btn o-btn-primary flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-tight"
             >
               <Download className="w-3 h-3 shrink-0" />
               Export PNG
@@ -411,7 +411,7 @@ export function Toolbox({
         {gridSettings.mode === 'fixed' && onExportZip && (
           <button
             onClick={onExportZip}
-            className="w-full flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-1.5 px-4 rounded text-[10px] font-medium transition-colors border border-zinc-700 uppercase tracking-wider"
+            className="o-btn o-btn-sm w-full flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-wider"
           >
             <Package className="w-3 h-3" />
             Export Grid ZIP

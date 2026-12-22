@@ -159,7 +159,7 @@ export function ChannelPackerMode({ availableAssets, mapping, setMapping, pbrSet
           type="checkbox" 
           checked={p.active} 
           onChange={(e) => setPbrSet({ ...pbrSet, [channel]: { ...p, active: e.target.checked } })}
-          className="w-3 h-3 rounded bg-zinc-800 border-zinc-700 text-blue-500"
+          className="o-check"
           title={`Toggle visibility of the ${label} map in the preview`}
         />
       </div>
@@ -203,7 +203,7 @@ export function ChannelPackerMode({ availableAssets, mapping, setMapping, pbrSet
 
         <button
           onClick={generatePackedTexture}
-          className="w-full bg-blue-600 hover:bg-blue-500 text-white py-2 rounded text-xs font-medium transition-colors"
+          className="o-btn o-btn-primary w-full text-xs"
           title="Combine the assigned channel textures into a single output image"
         >
           Pack Texture
@@ -222,7 +222,7 @@ export function ChannelPackerMode({ availableAssets, mapping, setMapping, pbrSet
               id="useAlpha" 
               checked={useAlpha} 
               onChange={(e) => setUseAlpha(e.target.checked)}
-              className="w-3 h-3 rounded bg-zinc-800 border-zinc-700 text-blue-500"
+              className="o-check"
               title="Use the packed alpha channel for material transparency"
             />
             <label htmlFor="useAlpha" className="text-[10px] text-zinc-400" title="Enable transparency testing in the 3D preview">Use Alpha for Opacity</label>

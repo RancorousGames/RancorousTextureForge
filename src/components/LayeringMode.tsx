@@ -373,7 +373,7 @@ export function LayeringMode({ availableAssets, layers, setLayers, onExport, can
                 <span>Transparent Color Key</span>
                 <input type="checkbox" checked={selectedLayer.transparentColor !== null}
                   onChange={(e) => updateLayer(selectedLayer.id, { transparentColor: e.target.checked ? '#000000' : null })}
-                  className="rounded border-zinc-700 bg-zinc-900 text-blue-500" />
+                  className="o-check" />
               </label>
               {selectedLayer.transparentColor !== null && (
                 <div className="flex items-center gap-2 mt-2">
@@ -465,7 +465,7 @@ export function LayeringMode({ availableAssets, layers, setLayers, onExport, can
           <div className="absolute bottom-4 right-4">
             <button
               onClick={() => onExport(resultUrl, 'layered_texture.png')}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-2 px-4 rounded shadow-lg font-medium transition-colors"
+              className="o-btn o-btn-primary flex items-center gap-2"
             >
               <Download className="w-4 h-4" />
               Export Layered Image

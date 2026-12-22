@@ -1,14 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
+@import "./omni.css";
 
+/* OmniUI retrofit (src/omni.css is synced from D:/SSDProjects/Tools/OmniUI - do not edit it here).
+   The app was written against Tailwind's default palette, so those scales point at Omni tokens instead of rewriting classes:
+   zinc = neutrals, blue = the accent, red = bad, amber/yellow = warn, green = ok. Channel colours (cyan/purple/pink) stay. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--o-font-sans);
+  --font-mono: var(--o-font-mono);
+  --color-zinc-950: var(--o-bg);
+  --color-zinc-900: var(--o-surface);
+  --color-zinc-800: var(--o-surface3);
+  --color-zinc-700: var(--o-border-strong);
+  --color-zinc-600: var(--o-faint);
+  --color-zinc-500: var(--o-faint);
+  --color-zinc-400: var(--o-muted);
+  --color-zinc-300: var(--o-text);
+  --color-zinc-200: var(--o-text);
+  --color-zinc-100: var(--o-text);
+  --color-blue-300: var(--o-accent-text);
+  --color-blue-400: var(--o-accent-text);
+  --color-blue-500: var(--o-accent);
+  --color-blue-600: var(--o-accent);
+  --color-blue-900: var(--o-accent);
+  --color-red-300: var(--o-bad);
+  --color-red-400: var(--o-bad);
+  --color-red-500: var(--o-bad);
+  --color-red-950: var(--o-bad);
+  --color-amber-400: var(--o-warn);
+  --color-amber-500: var(--o-warn);
+  --color-yellow-500: var(--o-warn);
+  --color-green-500: var(--o-ok);
+  --color-green-600: var(--o-ok);
 }
 
 body {
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: var(--o-bg);
+  color: var(--o-text);
 }
 
 .checkerboard {

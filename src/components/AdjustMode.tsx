@@ -192,7 +192,7 @@ export function AdjustMode({ selectedAsset, updateAsset, onExport, adjustSetting
             <button
               onClick={handleResize}
               disabled={isResizing}
-              className="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-1.5 rounded text-xs font-medium border border-zinc-700 transition-colors"
+              className="o-btn o-btn-sm w-full text-xs"
               title="Apply the resolution change using high-quality resampling"
             >
               Apply Resample
@@ -250,7 +250,7 @@ export function AdjustMode({ selectedAsset, updateAsset, onExport, adjustSetting
 
           <button
             onClick={handleExport}
-            className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-2 rounded-md text-sm font-medium transition-colors mt-6"
+            className="o-btn o-btn-primary w-full flex items-center justify-center gap-2 text-sm mt-6"
             title="Download the adjusted texture as a new PNG file"
           >
             <Download className="w-4 h-4" />

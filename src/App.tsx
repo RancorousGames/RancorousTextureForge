@@ -290,7 +290,7 @@ function ContextMenu({ x, y, selectedEntries, rightClickedEntry, hasSelection, o
                 <div />
                 <button 
                   onClick={() => onAction('offset-y', -1)}
-                  className="p-1.5 bg-zinc-800 hover:bg-zinc-700 rounded border border-zinc-700 text-zinc-400 hover:text-white transition-colors"
+                  className="o-btn o-btn-sm"
                 >
                   <ChevronUp className="w-4 h-4" />
                 </button>
@@ -298,20 +298,20 @@ function ContextMenu({ x, y, selectedEntries, rightClickedEntry, hasSelection, o
                 
                 <button 
                   onClick={() => onAction('offset-x', -1)}
-                  className="p-1.5 bg-zinc-800 hover:bg-zinc-700 rounded border border-zinc-700 text-zinc-400 hover:text-white transition-colors"
+                  className="o-btn o-btn-sm"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button 
                   onClick={() => onAction('recenter')}
-                  className="p-1.5 bg-zinc-800 hover:bg-zinc-700 rounded border border-zinc-700 text-zinc-400 hover:text-white transition-colors flex items-center justify-center"
+                  className="o-btn o-btn-sm flex items-center justify-center"
                   title="Recenter content"
                 >
                   <div className="w-1.5 h-1.5 bg-blue-500 rounded-full shadow-[0_0_5px_rgba(59,130,246,0.5)]" />
                 </button>
                 <button 
                   onClick={() => onAction('offset-x', 1)}
-                  className="p-1.5 bg-zinc-800 hover:bg-zinc-700 rounded border border-zinc-700 text-zinc-400 hover:text-white transition-colors"
+                  className="o-btn o-btn-sm"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -319,7 +319,7 @@ function ContextMenu({ x, y, selectedEntries, rightClickedEntry, hasSelection, o
                 <div />
                 <button 
                   onClick={() => onAction('offset-y', 1)}
-                  className="p-1.5 bg-zinc-800 hover:bg-zinc-700 rounded border border-zinc-700 text-zinc-400 hover:text-white transition-colors"
+                  className="o-btn o-btn-sm"
                 >
                   <ChevronDown className="w-4 h-4" />
                 </button>
@@ -1296,7 +1296,7 @@ export default function App() {
             </div>
             <h1 className="font-semibold text-lg tracking-tight">TextureForge</h1>
           </div>
-          <div className="flex items-center bg-zinc-950 rounded-lg p-1 border border-zinc-800" title="Select application mode">
+          <div className="o-seg" title="Select application mode">
             {([
               { id: 'atlas', icon: LayoutTemplate, label: 'Atlas', tooltip: 'Atlas Layout Mode: Slice, pack, and arrange textures' },
               { id: 'adjust', icon: SlidersHorizontal, label: 'Adjust', tooltip: 'Adjust Mode: Resample, hue-shift, and brightness correction' },
@@ -1307,8 +1307,8 @@ export default function App() {
                 key={m.id}
                 onClick={() => setMode(m.id as AppMode)}
                 className={cn(
-                  'px-3 py-1.5 rounded-md text-sm font-medium flex items-center gap-2 transition-colors',
-                  mode === m.id ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-zinc-200'
+                  'o-btn o-btn-ghost',
+                  mode === m.id && 'is-active'
                 )}
                 title={m.tooltip}
               >
@@ -1343,13 +1343,13 @@ export default function App() {
             href="https://www.fab.com/listings/9b4a13ba-d6d9-4811-b993-4d628edf9d0c"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-sm font-medium px-3 py-1.5 rounded transition-colors border border-zinc-700"
+            className="o-btn"
             title="Unreal Plugin"
           >
             <ExternalLink className="w-4 h-4" />
             Unreal Plugin
           </a>
-          <button onClick={handleOpenDirectory} className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-sm font-medium px-3 py-1.5 rounded transition-colors border border-zinc-700" title="Load images or directories into the asset library">
+          <button onClick={handleOpenDirectory} className="o-btn" title="Load images or directories into the asset library">
             <FolderOpen className="w-4 h-4" />
             Load Assets
           </button>
@@ -1483,10 +1483,8 @@ export default function App() {
                             key={size}
                             onClick={() => createNewAtlas(size)}
                             className={cn(
-                              'flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium transition-all border',
-                              size === 0
-                                ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:bg-zinc-800'
-                                : 'bg-blue-600 border-blue-500 text-white hover:bg-blue-500 shadow-lg shadow-blue-900/20'
+                              'o-btn h-11',
+                              size === 0 && 'o-btn-ghost'
                             )}
                           >
                             {size === 0 ? <Plus className="w-4 h-4" /> : null}
